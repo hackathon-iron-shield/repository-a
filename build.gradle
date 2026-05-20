@@ -10,9 +10,9 @@ repositories {
 }
 
 dependencies {
-    // Shared Vulnerability
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.0'
-    
-    // Unique Vulnerability to Repo A (Log4Shell)
-    implementation 'org.apache.logging.log4j:log4j-core:2.14.1'
+    // Patched: CVE-2020-36518 (HIGH) → 2.13.4.2
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.4.2'
+
+    // Patched: CVE-2021-44228 Log4Shell (CRITICAL) → 2.17.1
+    implementation 'org.apache.logging.log4j:log4j-core:2.17.1'
 }
