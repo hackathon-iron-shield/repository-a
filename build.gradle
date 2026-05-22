@@ -13,6 +13,6 @@ dependencies {
     // Shared Vulnerability
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.0'
     
-    // Unique Vulnerability to Repo A (Log4Shell)
-    implementation 'org.apache.logging.log4j:log4j-core:2.14.1'
+    // Shared Vulnerability (Log4Shell)
+    implementation 'org.apache.logging.log4j:log4j-core:2.26.0'
 }
