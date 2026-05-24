@@ -10,9 +10,23 @@ repositories {
 }
 
 dependencies {
-    // Shared Vulnerability
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.0'
-    
-    // Unique Vulnerability to Repo A (Log4Shell)
-    implementation 'org.apache.logging.log4j:log4j-core:2.14.1'
+    // Shared dependency with repository-b. Iron Shield demo target:
+    // when the user clicks "Triage & Fix" on the commons-text dependency
+    // group, this finding flags FIX (current 1.9 is the LAST version in
+    // CVE-2022-42889's affected range; bumping to the latest 1.x stable
+    // moves us out of range). Repo-b is on the latest 1.x already, so
+    // its finding flags FALSE_POSITIVE in the same group click.
+    implementation 'org.apache.commons:commons-text:1.9'
+
+    // HYGIENE_BUMP (sub-variant: false-positive). 2.13.5 is OUT of
+    // CVE-2020-36518's range (range ends at < 2.13.0) so the scanner is
+    // wrong — but a newer minor (2.19.0) is available, so Triage still
+    // raises a PR as a hygiene bump.
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.5'
+
+    // NO_FIX. log4j 1.x is EOL — 1.2.17 is the last 1.x release ever
+    // published, the GAV has no major-2 at all (log4j-core 2.x lives at
+    // a different GAV), and CVE-2019-17571 affects every 1.x. Triage
+    // surfaces this so a human can plan the migration off the legacy lib.
+    implementation 'log4j:log4j:1.2.17'
 }
