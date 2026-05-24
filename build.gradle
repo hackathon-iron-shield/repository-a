@@ -16,7 +16,7 @@ dependencies {
     // CVE-2022-42889's affected range; bumping to the latest 1.x stable
     // moves us out of range). Repo-b is on the latest 1.x already, so
     // its finding flags FALSE_POSITIVE in the same group click.
-    implementation 'org.apache.commons:commons-text:1.9'
+    implementation 'org.apache.commons:commons-text:1.15.0'
 
     // HYGIENE_BUMP (sub-variant: false-positive). 2.13.5 is OUT of
     // CVE-2020-36518's range (range ends at < 2.13.0) so the scanner is
